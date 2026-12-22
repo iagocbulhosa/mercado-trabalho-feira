@@ -2,7 +2,15 @@
 
 
 
+
+
+
+
 Estou começando minha carreira em tecnologia aqui em Feira de Santana, e quis entender como anda o mercado formal de TI da cidade antes de mandar currículo. Usei os microdados do Novo CAGED para ver quantas vagas de TI entraram e saíram aqui.
+
+
+
+
 
 
 
@@ -10,7 +18,15 @@ Estou começando minha carreira em tecnologia aqui em Feira de Santana, e quis e
 
 
 
+
+
+
+
 De janeiro a outubro de 2026, foram 246 movimentações: 122 admissões e 124 desligamentos, com saldo de -2. Os números mudam bastante de um mês para outro, indo de 16 a 34 movimentações, então prefiro não tirar conclusões de um mês só.
+
+
+
+
 
 
 
@@ -42,7 +58,15 @@ De janeiro a outubro de 2026, foram 246 movimentações: 122 admissões e 124 de
 
 
 
+
+
+
+
 \## Como fiz
+
+
+
+
 
 
 
@@ -50,7 +74,15 @@ Filtrei o município de Feira de Santana pelo código de 6 dígitos que o CAGED 
 
 
 
+
+
+
+
 Os arquivos do Novo CAGED são UTF-8. Lidos com outra codificação, os acentos saem errados.
+
+
+
+
 
 
 
@@ -58,11 +90,23 @@ Os arquivos do Novo CAGED são UTF-8. Lidos com outra codificação, os acentos 
 
 
 
+
+
+
+
 Os dados contam só vínculos formais, e o local de cada vaga é o da empresa registrada. Quem trabalha remoto para uma empresa de fora provavelmente não aparece aqui. E a análise depende do código de ocupação que cada empresa declara.
 
 
 
+
+
+
+
 \## Como rodar
+
+
+
+
 
 
 
@@ -72,21 +116,17 @@ pip install pandas
 
 ```
 
-
-
-Baixe os arquivos `CAGEDMOV\*.txt` no FTP do Ministério do Trabalho e Emprego, coloque-os em `data/raw/` e rode:
-
-
+Baixe os arquivos `CAGEDMOV\\\*.txt` no FTP do Ministério do Trabalho e Emprego, coloque-os em `data/raw/` e rode:
 
 ```
 
-python src/analise\_ti\_serie.py
+python src/analise\\\_ti\\\_serie.py
 
 ```
-
-
 
 \## Próximos passos
+
+
 
 
 
@@ -94,5 +134,13 @@ Quero incluir os salários de entrada nessas ocupações e comparar Feira de San
 
 
 
+
+
+
+
 Feito por Iago Campos Bulhosa.
+
+
+
+
 
