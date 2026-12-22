@@ -14,31 +14,31 @@ De janeiro a outubro de 2026, foram 246 movimentações: 122 admissões e 124 de
 
 
 
-Mês   | Movimentações | Admissões | Desligamentos | Saldo
+| Mês | Movimentações | Admissões | Desligamentos | Saldo |
 
-1     | 25            | 11        | 14            | -3   
+|---|---:|---:|---:|---:|
 
-2     | 34            | 18        | 16            |  2    
+| 2026-01 | 25 | 11 | 14 | -3 |
 
-3     | 26            | 15        | 11            |  4
+| 2026-02 | 34 | 18 | 16 | 2 |
 
-4     | 32            | 18        | 14            |  4
+| 2026-03 | 26 | 15 | 11 | 4 |
 
-5     | 22            | 10        | 12            | -2
+| 2026-04 | 32 | 18 | 14 | 4 |
 
-6     | 16            | 9         | 7             |  2
+| 2026-05 | 22 | 10 | 12 | -2 |
 
-7     | 26            | 10        | 16            | -6
+| 2026-06 | 16 | 9 | 7 | 2 |
 
-8     | 24            | 13        | 11            |  2
+| 2026-07 | 26 | 10 | 16 | -6 |
 
-9     | 21            | 8         | 13            | -5
+| 2026-08 | 24 | 13 | 11 | 2 |
 
-10    | 20            | 10        | 10            |  0
+| 2026-09 | 21 | 8 | 13 | -5 |
 
-\----------------------------------------------------------
+| 2026-10 | 20 | 10 | 10 | 0 |
 
-Total | 246           | 122       | 124           | -2
+| \*\*Total\*\* | \*\*246\*\* | \*\*122\*\* | \*\*124\*\* | \*\*-2\*\* |
 
 
 
@@ -46,7 +46,7 @@ Total | 246           | 122       | 124           | -2
 
 
 
-Filtrei o município de Feira de Santana pelo código de 6 dígitos que o CAGED usa, `291080`. No começo, usei o código de 7 dígitos do IBGE e nada foi encontrado, então vale conferir esse detalhe. Depois selecionei as ocupações de TI pelos grupos da CBO 2002: 2123 (administradores), 2124 (analistas) e 3171 (técnicos). Por fim, contei admissões e desligamentos com a coluna `saldomovimentação`, em que `1` é admissão e `-1` é desligamento.
+Filtrei o município de Feira de Santana pelo código de 6 dígitos que o CAGED usa, `291080`. No começo, tentei o código de 7 dígitos do IBGE e nada foi encontrado, então vale conferir esse detalhe. Depois selecionei as ocupações de TI pelos grupos da CBO 2002: 2123 (administradores), 2124 (analistas) e 3171 (técnicos). Por fim, contei admissões e desligamentos com a coluna `saldomovimentação`, em que `1` é admissão e `-1` é desligamento.
 
 
 
@@ -58,7 +58,7 @@ Os arquivos do Novo CAGED são UTF-8. Lidos com outra codificação, os acentos 
 
 
 
-Os dados contam só vínculos formais, e o local de cada vaga é o da empresa registrada. Quem trabalha remoto para uma empresa de fora não aparece aqui. E a análise depende do código de ocupação que cada empresa declara.
+Os dados contam só vínculos formais, e o local de cada vaga é o da empresa registrada. Quem trabalha remoto para uma empresa de fora provavelmente não aparece aqui. E a análise depende do código de ocupação que cada empresa declara.
 
 
 
