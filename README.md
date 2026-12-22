@@ -1,92 +1,56 @@
-\# Mercado de trabalho formal de TI em Feira de Santana
+\# mercado-trabalho-feira
 
 
 
-Análise das movimentações formais de ocupações de tecnologia da informação em Feira de Santana (BA), com dados públicos do Novo CAGED.
+Estou começando minha carreira em tecnologia aqui em Feira de Santana, e quis entender como anda o mercado formal de TI da cidade antes de mandar currículo. Usei os microdados do Novo CAGED para ver quantas vagas de TI entraram e saíram aqui.
 
 
 
-\## Pergunta
+\## O que encontrei
 
 
 
-Quantas admissões e desligamentos formais em ocupações de TI aconteceram em Feira de Santana, e qual foi o saldo mensal?
+De janeiro a outubro de 2026, foram 246 movimentações: 122 admissões e 124 desligamentos, com saldo de -2. Os números mudam bastante de um mês para outro, indo de 16 a 34 movimentações, então prefiro não tirar conclusões de um mês só.
 
 
 
-\## Por que este projeto
+Mês   | Movimentações | Admissões | Desligamentos | Saldo
+
+1     | 25            | 11        | 14            | -3   
+
+2     | 34            | 18        | 16            |  2    
+
+3     | 26            | 15        | 11            |  4
+
+4     | 32            | 18        | 14            |  4
+
+5     | 22            | 10        | 12            | -2
+
+6     | 16            | 9         | 7             |  2
+
+7     | 26            | 10        | 16            | -6
+
+8     | 24            | 13        | 11            |  2
+
+9     | 21            | 8         | 13            | -5
+
+10    | 20            | 10        | 10            |  0
+
+\----------------------------------------------------------
+
+Total | 246           | 122       | 124           | -2
 
 
 
-Estou começando minha carreira em tecnologia na região. Antes de buscar vagas, quis entender como o mercado formal de TI se comporta na cidade.
+\## Como fiz
 
 
 
-\## Fonte dos dados
+Filtrei o município de Feira de Santana pelo código de 6 dígitos que o CAGED usa, `291080`. No começo, usei o código de 7 dígitos do IBGE e nada foi encontrado, então vale conferir esse detalhe. Depois selecionei as ocupações de TI pelos grupos da CBO 2002: 2123 (administradores), 2124 (analistas) e 3171 (técnicos). Por fim, contei admissões e desligamentos com a coluna `saldomovimentação`, em que `1` é admissão e `-1` é desligamento.
 
 
 
-\- \*\*Novo CAGED\*\*, microdados de movimentações, disponíveis no FTP do Ministério do Trabalho e Emprego (`ftp.mtps.gov.br/pdet/microdados/NOVO CAGED/`).
-
-\- Período analisado: janeiro a outubro de 2026 (arquivos `CAGEDMOV202601` a `CAGEDMOV202610`).
-
-\- Os arquivos são `.txt`, separados por `;` e codificados em UTF-8.
-
-
-
-\## Metodologia
-
-
-
-1\. Filtra o município de Feira de Santana pelo código IBGE de 6 dígitos (`291080`).
-
-2\. Filtra as ocupações de TI pelos grupos da CBO 2002:
-
-&#x20;  - `2123`: administradores de tecnologia da informação
-
-&#x20;  - `2124`: analistas de tecnologia da informação
-
-&#x20;  - `3171`: técnicos de tecnologia da informação
-
-3\. Usa a coluna `saldomovimentação`: `1` para admissão e `-1` para desligamento.
-
-4\. Soma os resultados por mês.
-
-
-
-\## Resultados
-
-
-
-| Mês | Movimentações | Admissões | Desligamentos | Saldo |
-
-|---|---:|---:|---:|---:|
-
-| 2026-01 | 25 | 11 | 14 | -3 |
-
-| 2026-02 | 34 | 18 | 16 | 2 |
-
-| 2026-03 | 26 | 15 | 11 | 4 |
-
-| 2026-04 | 32 | 18 | 14 | 4 |
-
-| 2026-05 | 22 | 10 | 12 | -2 |
-
-| 2026-06 | 16 | 9 | 7 | 2 |
-
-| 2026-07 | 26 | 10 | 16 | -6 |
-
-| 2026-08 | 24 | 13 | 11 | 2 |
-
-| 2026-09 | 21 | 8 | 13 | -5 |
-
-| 2026-10 | 20 | 10 | 10 | 0 |
-
-| \*\*Total\*\* | \*\*246\*\* | \*\*122\*\* | \*\*124\*\* | \*\*-2\*\* |
-
-
-
-Em 10 meses, a média ficou em cerca de 25 movimentações por mês, com o saldo oscilando em torno de zero.
+Os arquivos do Novo CAGED são UTF-8. Lidos com outra codificação, os acentos saem errados.
 
 
 
@@ -94,49 +58,11 @@ Em 10 meses, a média ficou em cerca de 25 movimentações por mês, com o saldo
 
 
 
-\- \*\*Poucos registros por mês.\*\* Com números pequenos, uma variação de poucas vagas altera bastante o resultado.
-
-\- \*\*Vínculos formais apenas.\*\* O CAGED não mostra trabalho informal nem vagas de TI contratadas por empresas de fora que trabalham remotamente.
-
-\- \*\*Local do estabelecimento.\*\* Os dados contam vagas pelo município onde a empresa está registrada.
-
-\- \*\*Classificação da ocupação.\*\* Depende do que a empresa declara na CBO.
+Os dados contam só vínculos formais, e o local de cada vaga é o da empresa registrada. Quem trabalha remoto para uma empresa de fora não aparece aqui. E a análise depende do código de ocupação que cada empresa declara.
 
 
 
-\## Estrutura
-
-
-
-```
-
-src/
-
-├── explorar\_colunas.py    # lê uma amostra e mostra as colunas do arquivo
-
-├── analise\_ti\_feira.py    # análise de um único mês
-
-└── analise\_ti\_serie.py    # análise de todos os meses da pasta data/raw
-
-data/
-
-├── raw/                   # arquivos originais do CAGED (não versionados)
-
-└── processed/             # resultados intermediários
-
-sql/                       # consultas SQL (em desenvolvimento)
-
-site/                      # página com os resultados (em desenvolvimento)
-
-```
-
-
-
-\## Como executar
-
-
-
-Requisitos: Python 3 e pandas.
+\## Como rodar
 
 
 
@@ -148,11 +74,7 @@ pip install pandas
 
 
 
-1\. Baixe os arquivos `CAGEDMOV\*.txt` do FTP do Ministério do Trabalho e Emprego.
-
-2\. Coloque os arquivos em `data/raw/`.
-
-3\. Execute a análise da série:
+Baixe os arquivos `CAGEDMOV\*.txt` no FTP do Ministério do Trabalho e Emprego, coloque-os em `data/raw/` e rode:
 
 
 
@@ -168,17 +90,9 @@ python src/analise\_ti\_serie.py
 
 
 
-\- Incluir salários de admissão das ocupações de TI.
-
-\- Comparar Feira de Santana com Salvador e com a Bahia.
-
-\- Publicar a página com os resultados em `site/`.
+Quero incluir os salários de entrada nessas ocupações e comparar Feira de Santana com Salvador e com a Bahia.
 
 
 
-\## Autor
-
-
-
-Iago Campos Bulhosa de Souza Santos, estudante de Ciência de Dados e Inteligência Artificial no SENAI Cimatec.
+Feito por Iago Campos Bulhosa.
 
